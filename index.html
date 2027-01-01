@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>28-Day Upper Body & Core Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base dark theme & smooth touch feel */
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Hide scrollbars for horizontal strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Tabular numbers for timers & inputs */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Subtle check pop animation */
+    @keyframes pop {
+      0% { transform: scale(0.9); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: pop 0.18s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-44 selection:bg-blue-500/30">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-2xl mx-auto px-4 pt-4 pb-3">
+      <!-- Title Row & Settings -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-black shadow-lg shadow-blue-600/30">28</span>
+            <span>Upper Body &amp; Core</span>
+          </h1>
+        </div>
+        <button id="openSettingsBtn" aria-label="Settings & Backup" class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 active:scale-95 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Overall Progress Bar & Stats -->
+      <div class="mb-3">
+        <div class="flex items-center justify-between text-xs font-medium text-zinc-400 mb-1.5">
+          <span id="daysProgressText" class="text-zinc-200 font-semibold">0 / 28 days completed</span>
+          <span id="totalSetsText" class="tabular-nums">0 sets logged</span>
+        </div>
+        <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800/80">
+          <div id="overallProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Week Selector Tabs -->
+      <div id="weekTabs" class="grid grid-cols-4 gap-1.5 mb-2.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Horizontal Day Selector Strip -->
+      <div id="dayStrip" class="grid grid-cols-7 gap-1.5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+    <!-- Weekly Progression Banner -->
+    <section id="weekBanner" class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3.5 flex items-start gap-3">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Active Day Header -->
+    <section id="dayHeader" class="flex items-center justify-between gap-2 pt-1">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Collapsible 5-Min Daily Warm-Up Card -->
+    <section class="rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
+      <button id="warmupToggleBtn" class="w-full px-4 py-3.5 flex items-center justify-between text-left active:bg-zinc-800/60 transition">
+        <div class="flex items-center gap-2.5">
+          <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </span>
+          <div>
+            <div class="text-sm font-bold text-white">5-Min Daily Warm-Up</div>
+            <div id="warmupProgressLabel" class="text-xs text-zinc-400">0 / 4 completed</div>
+          </div>
+        </div>
+        <svg id="warmupChevron" class="w-5 h-5 text-zinc-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div id="warmupContent" class="hidden border-t border-zinc-800 px-4 py-3 space-y-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Exercise Cards Container -->
+    <section id="exerciseList" class="space-y-3.5">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Finish Workout Action -->
+    <section class="pt-2 pb-4">
+      <button id="finishWorkoutBtn" class="w-full py-4 px-5 rounded-2xl font-bold text-base shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2">
+        <!-- Populated by JS -->
+      </button>
+    </section>
+  </main>
+
+  <!-- Floating Sticky Rest Timer Bar -->
+  <div id="timerBar" class="fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800 shadow-2xl">
+    <!-- Timer Progress Line -->
+    <div class="w-full h-1 bg-zinc-900">
+      <div id="timerProgressLine" class="h-full bg-blue-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+    <div class="max-w-2xl mx-auto px-3.5 py-2.5 space-y-2">
+      <!-- Top Row: Time Display & Main Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div id="timerDisplay" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-white min-w-[76px]">01:30</div>
+          <div class="flex items-center gap-1">
+            <button id="timerMinus15" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white active:scale-95 transition">-15s</button>
+            <button id="timerPlus15" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white active:scale-95 transition">+15s</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="timerPlayPause" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold active:scale-95 transition min-w-[74px]">Start</button>
+          <button id="timerReset" aria-label="Reset Timer" class="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Presets & Toggles -->
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button data-preset="45" class="timer-preset px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold hover:border-zinc-600 active:scale-95 transition">45s</button>
+          <button data-preset="60" class="timer-preset px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold hover:border-zinc-600 active:scale-95 transition">60s</button>
+          <button data-preset="90" class="timer-preset px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold hover:border-zinc-600 active:scale-95 transition">90s</button>
+          <button data-preset="120" class="timer-preset px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold hover:border-zinc-600 active:scale-95 transition">2m</button>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="autoTimerToggle" class="px-2 py-1 rounded-lg border text-[11px] font-semibold transition">Auto: ON</button>
+          <button id="soundToggle" aria-label="Toggle Sound" class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition">
+            <!-- Icon set by JS -->
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 w-[90%] max-w-sm">
+    <div id="toastInner" class="rounded-2xl bg-zinc-900 border border-emerald-500/40 shadow-2xl px-4 py-3 flex items-center gap-3">
+      <span id="toastIcon" class="text-emerald-400 text-lg">✓</span>
+      <div id="toastMsg" class="text-sm font-semibold text-white"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">Data &amp; Backup</h2>
+        <button id="closeSettingsBtn" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          All sets, weights, reps, and completed days are saved automatically to your browser's local storage. Export a JSON backup anytime to move devices.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="exportJsonBtn" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition active:scale-95">
+            Download JSON
+          </button>
+          <button id="copyJsonBtn" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold transition active:scale-95">
+            Copy JSON
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-zinc-800 space-y-2">
+          <label class="block text-xs font-semibold text-zinc-300">Import Backup (.json)</label>
+          <input id="importFileInput" type="file" accept=".json,application/json" class="block w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 hover:file:bg-zinc-700 cursor-pointer" />
+        </div>
+
+        <div class="pt-3 border-t border-zinc-800">
+          <button id="resetProgressBtn" class="w-full py-2.5 px-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 hover:bg-red-500/20 text-xs font-bold transition">
+            Reset All Progress
+          </button>
+          <div id="resetConfirmBox" class="hidden mt-2 p-3 rounded-xl bg-red-950/40 border border-red-500/40 space-y-2">
+            <p class="text-xs text-red-200 font-medium">Are you sure? This will permanently clear all 28 days of logged sets.</p>
+            <div class="flex gap-2">
+              <button id="confirmResetBtn" class="flex-1 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Yes, Reset</button>
+              <button id="cancelResetBtn" class="flex-1 py-2 rounded-lg bg-zinc-800 text-zinc-200 text-xs font-bold">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WORKOUT PLAN DATA (7-Day Rotating Split across 4 Weeks)
+    // =========================================================================
+    const STORAGE_KEY = 'upperBodyTracker28_v1';
+
+    const WEEK_RULES = {
+      1: {
+        rir: '2–3 RIR',
+        rule: 'Establish baseline weights and dial in full range of motion.',
+        badgeClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
+      },
+      2: {
+        rir: '2 RIR',
+        rule: 'Add 1–2 reps to bodyweight sets, or add 2–2.5 kg to barbell/weighted calisthenics.',
+        badgeClass: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+      },
+      3: {
+        rir: '1 RIR',
+        rule: 'Extra 4th working set added to Feet-Elevated Deficit Push-Ups, Arnold Press, and Weighted Upright Dips. Progress load by 2–2.5 kg where top reps are met.',
+        badgeClass: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+      },
+      4: {
+        rir: '0–1 RIR',
+        rule: 'Keep Week 3 loads, use a 3-second eccentric (lowering) tempo on push-ups, dips, and pull-ups, and push final sets of main lifts to near failure.',
+        badgeClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+      },
+    };
+
+    const WARMUP_ITEMS = [
+      'Arm circles (forward & backward, 30s each)',
+      '10 scapular pull-ups (straight arms)',
+      '10 easy push-ups (controlled tempo)',
+      '2 light ramp-up sets of Exercise 1',
+    ];
+
+    const DAYS_TEMPLATE = [
+      {
+        dayOfWeek: 1,
+        shortLabel: 'Push',
+        title: 'Heavy Push & Anti-Extension Core',
+        duration: '40–45 min',
+        exercises: [
+          { id: 'd1_ohp', name: 'Standing Overhead Press', equipment: 'Barbell', setsW12: 4, setsW34: 4, reps: '6–8', rest: 120, cue: '' },
+          { id: 'd1_wdips', name: 'Weighted Chest Dips', equipment: 'Dip bars + DB', setsW12: 4, setsW34: 4, reps: '6–10', rest: 90, cue: 'Lean forward, DB clamped between ankles/knees (start 8–12 kg)', isEccentricW4: true },
+          { id: 'd1_fedpu', name: 'Feet-Elevated Deficit Push-Ups', equipment: 'Push-up bars', setsW12: 3, setsW34: 4, reps: '10–15', rest: 90, cue: 'Feet on chair/box, 3-sec lowering, 1-sec bottom pause', isEccentricW4: true },
+          { id: 'd1_latraise', name: 'Lateral Raises', equipment: 'Dumbbells', setsW12: 3, setsW34: 3, reps: '12–15', rest: 60, cue: '' },
+          { id: 'd1_rollout', name: 'Barbell Rollouts (or Hollow Body Hold)', equipment: 'Barbell / Floor', setsW12: 3, setsW34: 3, reps: '10–12 (or 40s)', rest: 60, cue: '' },
+        ],
+      },
+      {
+        dayOfWeek: 2,
+        shortLabel: 'Pull',
+        title: 'Heavy Pull & Hanging Core',
+        duration: '40–45 min',
+        exercises: [
+          { id: 'd2_wpullup', name: 'Weighted Pull-Ups', equipment: 'Pull-up bar + DB', setsW12: 4, setsW34: 4, reps: '5–8', rest: 120, cue: 'Overhand grip, DB clamped between ankles/knees (start 5–8 kg)', isEccentricW4: true },
+          { id: 'd2_bbrow', name: 'Bent-Over Rows', equipment: 'Barbell', setsW12: 4, setsW34: 4, reps: '8–10', rest: 90, cue: '' },
+          { id: 'd2_sarow', name: 'Single-Arm Rows', equipment: 'Dumbbells', setsW12: 3, setsW34: 3, reps: '10–12 / side', rest: 60, cue: '' },
+          { id: 'd2_reardelt', name: 'Bent-Over Rear Delt Flyes', equipment: 'Dumbbells', setsW12: 3, setsW34: 3, reps: '15–20', rest: 60, cue: '' },
+          { id: 'd2_t2b', name: 'Strict Toes-to-Bar', equipment: 'Pull-up bar', setsW12: 3, setsW34: 3, reps: '8–12', rest: 60, cue: 'Straight legs, zero momentum' },
+        ],
+      },
+      {
+        dayOfWeek: 3,
+        shortLabel: 'Arms',
+        title: 'Arms, Core & Shoulder Prehab',
+        duration: '30–35 min',
+        exercises: [
+          { id: 'd3_bbcurl', name: 'Strict Curls', equipment: 'Barbell', setsW12: 3, setsW34: 3, reps: '8–10', rest: 75, cue: '' },
+          { id: 'd3_ohtri', name: 'Overhead Tricep Extensions', equipment: 'Dumbbells', setsW12: 3, setsW34: 3, reps: '10–12', rest: 75, cue: '' },
+          { id: 'd3_hammer', name: 'Hammer Curls', equipment: 'Dumbbells', setsW12: 3, setsW34: 3, reps: '10–12', rest: 60, cue: '' },
+          { id: 'd3_lsit', name: 'L-Sit Hold (or Tuck L-Sit)', equipment: 'Dip / Push-up bars', setsW12: 4, setsW34: 4, reps: '15–30s', rest: 60, cue: '' },
+          { id: 'd3_deadbug', name: 'Dead Bugs', equipment: 'Floor', setsW12: 3, setsW34: 3, reps: '12 / side', rest: 45, cue: 'Slow, lower back pinned to floor' },
+          { id: 'd3_ytw', name: 'Prone Y-T-W Raises', equipment: 'Dumbbells (light)', setsW12: 2, setsW34: 2, reps: '10 each', rest: 45, cue: '' },
+        ],
+      },
+      {
+        dayOfWeek: 4,
+        shortLabel: 'V-Push',
+        title: 'Volume Push & Rotational Core',
+        duration: '35–40 min',
+        exercises: [
+          { id: 'd4_floorpress', name: 'Barbell Floor Press', equipment: 'Barbell', setsW12: 4, setsW34: 4, reps: '8–10', rest: 90, cue: '' },
+          { id: 'd4_arnold', name: 'Arnold Press', equipment: 'Dumbbells', setsW12: 3, setsW34: 4, reps: '10–12', rest: 90, cue: '' },
+          { id: 'd4_udips', name: 'Weighted Upright Dips', equipment: 'Dip bars + DB', setsW12: 3, setsW34: 4, reps: '8–12', rest: 75, cue: 'Stay upright, lighter DB than Day 1', isEccentricW4: true },
+          { id: 'd4_squeeze', name: 'Dumbbell Floor Squeeze Press', equipment: 'Dumbbells', setsW12: 3, setsW34: 3, reps: '12–15', rest: 60, cue: '' },
+          { id: 'd4_twist', name: 'Weighted Russian Twists (or Plank Shoulder Taps)', equipment: 'Dumbbell / Floor', setsW12: 3, setsW34: 3, reps: '20 total', rest: 45, cue: '' },
+        ],
+      },
+      {
+        dayOfWeek: 5,
+        shortLabel: 'V-Pull',
+        title: 'Volume Pull & Lateral Core',
+        duration: '35–40 min',
+        exercises: [
+          { id: 'd5_chinup', name: 'L-Sit Chin-Ups or Weighted Chin-Ups', equipment: 'Pull-up bar (+ DB)', setsW12: 4, setsW34: 4, reps: '6–10', rest: 90, cue: 'Underhand, shoulder-width', isEccentricW4: true },
+          { id: 'd5_uhrow', name: 'Underhand Bent-Over Rows', equipment: 'Barbell', setsW12: 3, setsW34: 3, reps: '10–12', rest: 90, cue: '' },
+          { id: 'd5_shrugs', name: 'Dumbbell Shrugs', equipment: 'Dumbbells', setsW12: 3, setsW34: 3, reps: '12–15', rest: 60, cue: '2-sec pause at top' },
+          { id: 'd5_dbcurl', name: 'Concentration or Alternating DB Curls', equipment: 'Dumbbells', setsW12: 3, setsW34: 3, reps: '12 / side', rest: 60, cue: '' },
+          { id: 'd5_sideplank', name: 'Side Planks', equipment: 'Floor', setsW12: 3, setsW34: 3, reps: '30–45s / side', rest: 45, cue: 'Optional DB on hip' },
+        ],
+      },
+      {
+        dayOfWeek: 6,
+        shortLabel: 'Pump',
+        title: 'Upper Body Pump & Core Circuit',
+        duration: '25–30 min',
+        exercises: [
+          { id: 'd6_ssA', name: 'Superset A: Decline Deficit Push-Ups + DB Rows', equipment: 'Push-up bars + DBs', setsW12: 3, setsW34: 3, reps: '12–15 / 15 per side', rest: 60, cue: '~60% usual load; or Archer Push-Ups', isEccentricW4: true },
+          { id: 'd6_ssB', name: 'Superset B: DB Lateral Raises + DB Hammer Curls', equipment: 'Dumbbells', setsW12: 3, setsW34: 3, reps: '15 / 15', rest: 60, cue: '' },
+          { id: 'd6_core', name: 'Core Finisher: 45s Forearm Plank + 30s Mountain Climbers', equipment: 'Floor', setsW12: 3, setsW34: 3, reps: '3 rounds', rest: 30, cue: '' },
+        ],
+      },
+      {
+        dayOfWeek: 7,
+        shortLabel: 'Recov',
+        title: 'Active Recovery, Dead Hangs & Deep Core',
+        duration: '20 min',
+        exercises: [
+          { id: 'd7_hang', name: 'Dead Hangs', equipment: 'Pull-up bar', setsW12: 3, setsW34: 3, reps: '30–60s', rest: 60, cue: 'Spine decompression & shoulder opening' },
+          { id: 'd7_scap', name: 'Scapular Pull-Ups', equipment: 'Pull-up bar', setsW12: 3, setsW34: 3, reps: '10–12', rest: 45, cue: 'Straight arms, pull shoulder blades down/back', isEccentricW4: true },
+          { id: 'd7_mob', name: 'Thoracic Rotations & Towel Shoulder Dislocates', equipment: 'Floor / Towel', setsW12: 1, setsW34: 1, reps: '5 min', rest: 0, cue: '' },
+          { id: 'd7_deepcore', name: 'Deep Core Circuit: Bird-Dogs (10/side) + Hollow Body Hold (30s)', equipment: 'Floor', setsW12: 3, setsW34: 3, reps: '3 rounds', rest: 45, cue: '' },
+        ],
+      },
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const defaultState = () => ({
+      activeWeek: 1,
+      activeDayOfWeek: 1,
+      completedDays: {},
+      warmups: {},
+      logs: {},
+      settings: {
+        autoTimer: true,
+        soundEnabled: true,
+      },
+    });
+
+    let state = loadState();
+    let warmupOpen = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          settings: { ...defaultState().settings, ...(parsed.settings || {}) },
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    function getGlobalDay(week, dayOfWeek) {
+      return (week - 1) * 7 + dayOfWeek;
+    }
+
+    function getExerciseSetCount(ex, week) {
+      return week >= 3 ? ex.setsW34 : ex.setsW12;
+    }
+
+    function getLogKey(globalDay, exId, setIdx) {
+      return `${globalDay}_${exId}_${setIdx}`;
+    }
+
+    function getDayStatus(week, dayOfWeek) {
+      const gDay = getGlobalDay(week, dayOfWeek);
+      if (state.completedDays[gDay]) return 'completed';
+      const template = DAYS_TEMPLATE[dayOfWeek - 1];
+      let hasAnyDone = false;
+      for (const ex of template.exercises) {
+        const count = getExerciseSetCount(ex, week);
+        for (let i = 0; i < count; i++) {
+          const entry = state.logs[getLogKey(gDay, ex.id, i)];
+          if (entry && entry.done) {
+            hasAnyDone = true;
+            break;
+          }
+        }
+        if (hasAnyDone) break;
+      }
+      return hasAnyDone ? 'in-progress' : 'upcoming';
+    }
+
+    function getPreviousWeekHint(week, dayOfWeek, ex) {
+      if (week <= 1) return null;
+      const prevDay = getGlobalDay(week - 1, dayOfWeek);
+      const prevCount = getExerciseSetCount(ex, week - 1);
+      let bestWeight = -1;
+      let bestEntry = null;
+
+      for (let i = 0; i < prevCount; i++) {
+        const entry = state.logs[getLogKey(prevDay, ex.id, i)];
+        if (entry && (entry.weight || entry.reps)) {
+          const wNum = parseFloat(entry.weight);
+          if (!isNaN(wNum) && wNum > bestWeight) {
+            bestWeight = wNum;
+            bestEntry = entry;
+          } else if (!bestEntry) {
+            bestEntry = entry;
+          }
+        }
+      }
+
+      if (!bestEntry) return null;
+      if (bestEntry.weight && bestEntry.reps) {
+        return `Last week: ${bestEntry.weight} kg × ${bestEntry.reps}`;
+      }
+      if (bestEntry.weight) {
+        return `Last week: ${bestEntry.weight} kg`;
+      }
+      return `Last week: ${bestEntry.reps}`;
+    }
+
+    // =========================================================================
+    // 3. BUILT-IN REST TIMER & WEB AUDIO CHIME
+    // =========================================================================
+    let timerTotal = 90;
+    let timerRemaining = 90;
+    let timerRunning = false;
+    let timerInterval = null;
+    let audioCtx = null;
+
+    function playChime() {
+      if (!state.settings.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const notes = [880, 1174.66]; // A5 -> D6 clean chime
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.38);
+        });
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function renderTimer() {
+      const display = document.getElementById('timerDisplay');
+      const playPauseBtn = document.getElementById('timerPlayPause');
+      const progressLine = document.getElementById('timerProgressLine');
+      const autoBtn = document.getElementById('autoTimerToggle');
+      const soundBtn = document.getElementById('soundToggle');
+
+      display.textContent = formatTime(timerRemaining);
+      display.className = `text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums min-w-[76px] ${
+        timerRemaining === 0 ? 'text-emerald-400' : timerRunning ? 'text-blue-400' : 'text-white'
+      }`;
+
+      playPauseBtn.textContent = timerRunning ? 'Pause' : 'Start';
+      playPauseBtn.className = `px-4 py-2 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition min-w-[74px] ${
+        timerRunning
+          ? 'bg-amber-500 hover:bg-amber-400 text-zinc-950'
+          : 'bg-blue-600 hover:bg-blue-500 text-white'
+      }`;
+
+      const pct = timerTotal > 0 ? Math.min(100, Math.max(0, (timerRemaining / timerTotal) * 100)) : 0;
+      progressLine.style.width = `${pct}%`;
+
+      autoBtn.textContent = state.settings.autoTimer ? 'Auto: ON' : 'Auto: OFF';
+      autoBtn.className = `px-2 py-1 rounded-lg border text-[11px] font-semibold transition ${
+        state.settings.autoTimer
+          ? 'bg-blue-500/15 border-blue-500/40 text-blue-400'
+          : 'bg-zinc-900 border-zinc-800 text-zinc-500'
+      }`;
+
+      soundBtn.innerHTML = state.settings.soundEnabled
+        ? `<svg class="w-4 h-4 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>`
+        : `<svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>`;
+    }
+
+    function startTimer(seconds = null) {
+      if (seconds !== null) {
+        timerTotal = seconds;
+        timerRemaining = seconds;
+      }
+      if (timerRemaining <= 0) {
+        timerRemaining = timerTotal;
+      }
+      clearInterval(timerInterval);
+      timerRunning = true;
+      renderTimer();
+      timerInterval = setInterval(() => {
+        timerRemaining--;
+        if (timerRemaining <= 0) {
+          timerRemaining = 0;
+          timerRunning = false;
+          clearInterval(timerInterval);
+          playChime();
+          showToast('Rest complete! Ready for next set.', '⏱️');
+        }
+        renderTimer();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      renderTimer();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerRemaining = timerTotal;
+      renderTimer();
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATIONS
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(message, icon = '✓') {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      const toastIcon = document.getElementById('toastIcon');
+      toastMsg.textContent = message;
+      toastIcon.textContent = icon;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 5. RENDERING UI
+    // =========================================================================
+    function renderOverallProgress() {
+      const completedCount = Object.values(state.completedDays).filter(Boolean).length;
+      const totalSets = Object.values(state.logs).filter((l) => l && l.done).length;
+      const pct = Math.round((completedCount / 28) * 100);
+
+      document.getElementById('daysProgressText').textContent = `${completedCount} / 28 days completed (${pct}%)`;
+      document.getElementById('totalSetsText').textContent = `${totalSets} sets logged`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderWeekTabs() {
+      const container = document.getElementById('weekTabs');
+      container.innerHTML = [1, 2, 3, 4]
+        .map((w) => {
+          const active = state.activeWeek === w;
+          return `
+            <button data-week="${w}" class="week-tab py-2 rounded-xl text-xs font-bold transition active:scale-95 ${
+              active
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
+                : 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-zinc-200'
+            }">
+              Week ${w}
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.week-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeWeek = Number(btn.dataset.week);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderDayStrip() {
+      const container = document.getElementById('dayStrip');
+      container.innerHTML = DAYS_TEMPLATE.map((d) => {
+        const gDay = getGlobalDay(state.activeWeek, d.dayOfWeek);
+        const active = state.activeDayOfWeek === d.dayOfWeek;
+        const status = getDayStatus(state.activeWeek, d.dayOfWeek);
+
+        let indicator = '<span class="w-1.5 h-1.5 rounded-full bg-zinc-700"></span>';
+        if (status === 'completed') {
+          indicator = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>';
+        } else if (status === 'in-progress') {
+          indicator = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>';
+        }
+
+        return `
+          <button data-dow="${d.dayOfWeek}" class="day-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border transition active:scale-95 ${
+            active
+              ? 'bg-zinc-800 border-blue-500 text-white shadow-sm'
+              : status === 'completed'
+              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+              : 'bg-zinc-900/80 border-zinc-800/80 text-zinc-400 hover:border-zinc-700'
+          }">
+            <span class="text-[10px] font-semibold uppercase tracking-wider opacity-80">D${gDay}</span>
+            <span class="text-[11px] font-bold mt-0.5 truncate max-w-full">${d.shortLabel}</span>
+            <div class="mt-1">${indicator}</div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.day-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeDayOfWeek = Number(btn.dataset.dow);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderWeekBanner() {
+      const info = WEEK_RULES[state.activeWeek];
+      document.getElementById('weekBanner').innerHTML = `
+        <span class="shrink-0 px-2.5 py-1 rounded-lg border text-xs font-extrabold ${info.badgeClass}">
+          ${info.rir}
+        </span>
+        <p class="text-xs text-zinc-300 leading-relaxed">
+          <strong class="text-white">Week ${state.activeWeek} Focus:</strong> ${info.rule}
+        </p>
+      `;
+    }
+
+    function renderDayHeader() {
+      const template = DAYS_TEMPLATE[state.activeDayOfWeek - 1];
+      const gDay = getGlobalDay(state.activeWeek, state.activeDayOfWeek);
+      const isDone = Boolean(state.completedDays[gDay]);
+
+      document.getElementById('dayHeader').innerHTML = `
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-400">Day ${gDay} of 28 • ${template.duration}</div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">${template.title}</h2>
+        </div>
+        ${
+          isDone
+            ? `<span class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold">Completed ✓</span>`
+            : ''
+        }
+      `;
+    }
+
+    function renderWarmup() {
+      const gDay = getGlobalDay(state.activeWeek, state.activeDayOfWeek);
+      const checks = state.warmups[gDay] || [false, false, false, false];
+      const doneCount = checks.filter(Boolean).length;
+
+      document.getElementById('warmupProgressLabel').textContent = `${doneCount} / ${WARMUP_ITEMS.length} completed`;
+      const content = document.getElementById('warmupContent');
+      const chevron = document.getElementById('warmupChevron');
+
+      if (warmupOpen) {
+        content.classList.remove('hidden');
+        chevron.classList.add('rotate-180');
+      } else {
+        content.classList.add('hidden');
+        chevron.classList.remove('rotate-180');
+      }
+
+      content.innerHTML = WARMUP_ITEMS.map((item, idx) => {
+        const checked = Boolean(checks[idx]);
+        return `
+          <button data-widx="${idx}" class="warmup-item w-full flex items-center gap-3 p-2.5 rounded-xl border text-left transition active:scale-[0.99] ${
+            checked
+              ? 'bg-emerald-500/10 border-emerald-500/30 text-zinc-300 line-through'
+              : 'bg-zinc-950/60 border-zinc-800 text-zinc-200 hover:border-zinc-700'
+          }">
+            <span class="flex items-center justify-center w-6 h-6 rounded-lg border shrink-0 ${
+              checked ? 'bg-emerald-500 border-emerald-500 text-zinc-950 font-bold' : 'border-zinc-700 bg-zinc-900'
+            }">
+              ${checked ? '✓' : ''}
+            </span>
+            <span class="text-xs sm:text-sm font-medium">${item}</span>
+          </button>
+        `;
+      }).join('');
+
+      content.querySelectorAll('.warmup-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.widx);
+          const arr = state.warmups[gDay] ? [...state.warmups[gDay]] : [false, false, false, false];
+          arr[idx] = !arr[idx];
+          state.warmups[gDay] = arr;
+          saveState();
+          renderWarmup();
+        });
+      });
+    }
+
+    function renderExercises() {
+      const template = DAYS_TEMPLATE[state.activeDayOfWeek - 1];
+      const gDay = getGlobalDay(state.activeWeek, state.activeDayOfWeek);
+      const container = document.getElementById('exerciseList');
+
+      container.innerHTML = template.exercises
+        .map((ex, exIdx) => {
+          const setCount = getExerciseSetCount(ex, state.activeWeek);
+          const prevHint = getPreviousWeekHint(state.activeWeek, state.activeDayOfWeek, ex);
+          const showEccentricBadge = state.activeWeek === 4 && ex.isEccentricW4;
+          const restLabel = ex.rest > 0 ? (ex.rest >= 60 && ex.rest % 60 === 0 ? `${ex.rest / 60}m` : `${ex.rest}s`) : 'No rest';
+
+          let setsHtml = '';
+          for (let s = 0; s < setCount; s++) {
+            const key = getLogKey(gDay, ex.id, s);
+            const entry = state.logs[key] || { weight: '', reps: '', done: false };
+            const isDone = Boolean(entry.done);
+
+            setsHtml += `
+              <div class="grid grid-cols-12 items-center gap-2 py-2 px-2 rounded-xl transition ${
+                isDone ? 'bg-emerald-500/10' : 'bg-zinc-950/60'
+              }">
+                <div class="col-span-2 text-center text-xs font-bold ${isDone ? 'text-emerald-400' : 'text-zinc-400'}">
+                  ${s + 1}
+                </div>
+                <div class="col-span-4">
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="kg"
+                    value="${entry.weight || ''}"
+                    data-key="${key}"
+                    data-field="weight"
+                    class="set-input w-full px-2.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-center text-sm font-semibold text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500 tabular-nums"
+                  />
+                </div>
+                <div class="col-span-4">
+                  <input
+                    type="text"
+                    inputmode="text"
+                    placeholder="${ex.reps}"
+                    value="${entry.reps || ''}"
+                    data-key="${key}"
+                    data-field="reps"
+                    class="set-input w-full px-2.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-center text-sm font-semibold text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500 tabular-nums"
+                  />
+                </div>
+                <div class="col-span-2 flex justify-center">
+                  <button
+                    data-key="${key}"
+                    data-rest="${ex.rest}"
+                    aria-label="Complete Set ${s + 1}"
+                    class="set-check-btn w-10 h-10 rounded-xl flex items-center justify-center border font-bold text-base transition active:scale-90 ${
+                      isDone
+                        ? 'bg-emerald-500 border-emerald-400 text-zinc-950 shadow-md shadow-emerald-500/20 animate-pop'
+                        : 'bg-zinc-900 border-zinc-700 text-zinc-500 hover:border-zinc-500'
+                    }"
+                  >
+                    ✓
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3">
+              <!-- Card Header -->
+              <div class="space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-base font-bold text-white leading-snug">
+                    <span class="text-zinc-500 mr-1">${exIdx + 1}.</span>${ex.name}
+                  </h3>
+                  <span class="shrink-0 px-2 py-0.5 rounded-md bg-zinc-800 border border-zinc-700/80 text-[11px] font-semibold text-zinc-300">
+                    ${ex.equipment}
+                  </span>
+                </div>
+
+                <!-- Meta Row -->
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-400 font-bold">
+                    ${setCount} × ${ex.reps}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 font-medium">
+                    Rest: ${restLabel}
+                  </span>
+                  ${
+                    showEccentricBadge
+                      ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400 font-bold">⏱ 3-sec eccentric lowering</span>`
+                      : ''
+                  }
+                </div>
+
+                ${
+                  ex.cue
+                    ? `<p class="text-xs text-zinc-400 leading-relaxed pt-0.5">${ex.cue}</p>`
+                    : ''
+                }
+
+                ${
+                  prevHint
+                    ? `<div class="text-[11px] font-semibold text-indigo-400 pt-0.5">${prevHint}</div>`
+                    : ''
+                }
+              </div>
+
+              <!-- Set Table Header -->
+              <div class="grid grid-cols-12 gap-2 px-2 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                <div class="col-span-2 text-center">Set</div>
+                <div class="col-span-4 text-center">Weight (kg)</div>
+                <div class="col-span-4 text-center">Reps / Time</div>
+                <div class="col-span-2 text-center">Done</div>
+              </div>
+
+              <!-- Set Rows -->
+              <div class="space-y-1.5">
+                ${setsHtml}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Attach input listeners
+      container.querySelectorAll('.set-input').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          const key = e.target.dataset.key;
+          const field = e.target.dataset.field;
+          if (!state.logs[key]) state.logs[key] = { weight: '', reps: '', done: false };
+          state.logs[key][field] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Attach set check listeners
+      container.querySelectorAll('.set-check-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.key;
+          const restSec = Number(btn.dataset.rest);
+          if (!state.logs[key]) state.logs[key] = { weight: '', reps: '', done: false };
+          const nowDone = !state.logs[key].done;
+          state.logs[key].done = nowDone;
+          saveState();
+
+          if (nowDone && state.settings.autoTimer && restSec > 0) {
+            startTimer(restSec);
+          }
+
+          renderOverallProgress();
+          renderDayStrip();
+          renderExercises();
+        });
+      });
+    }
+
+    function renderFinishButton() {
+      const gDay = getGlobalDay(state.activeWeek, state.activeDayOfWeek);
+      const isDone = Boolean(state.completedDays[gDay]);
+      const btn = document.getElementById('finishWorkoutBtn');
+
+      if (isDone) {
+        btn.className = 'w-full py-4 px-5 rounded-2xl font-bold text-base bg-zinc-900 border border-emerald-500/40 text-emerald-400 hover:bg-zinc-800 transition active:scale-[0.98] flex items-center justify-center gap-2';
+        btn.innerHTML = `<span>✓ Day ${gDay} Completed (Tap to Undo)</span>`;
+      } else {
+        btn.className = 'w-full py-4 px-5 rounded-2xl font-bold text-base bg-emerald-500 hover:bg-emerald-400 text-zinc-950 shadow-lg shadow-emerald-500/20 transition active:scale-[0.98] flex items-center justify-center gap-2';
+        btn.innerHTML = `<span>Finish Day ${gDay} Workout</span>`;
+      }
+    }
+
+    function renderAll() {
+      renderOverallProgress();
+      renderWeekTabs();
+      renderDayStrip();
+      renderWeekBanner();
+      renderDayHeader();
+      renderWarmup();
+      renderExercises();
+      renderFinishButton();
+      renderTimer();
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS (Warmup, Finish, Timer, Settings/Backup)
+    // =========================================================================
+    document.getElementById('warmupToggleBtn').addEventListener('click', () => {
+      warmupOpen = !warmupOpen;
+      renderWarmup();
+    });
+
+    document.getElementById('finishWorkoutBtn').addEventListener('click', () => {
+      const gDay = getGlobalDay(state.activeWeek, state.activeDayOfWeek);
+      const isDone = Boolean(state.completedDays[gDay]);
+      state.completedDays[gDay] = !isDone;
+      saveState();
+      renderAll();
+
+      if (!isDone) {
+        const totalDone = Object.values(state.completedDays).filter(Boolean).length;
+        showToast(`Day ${gDay} crushed! ${totalDone}/28 days complete.`, '🔥');
+      } else {
+        showToast(`Day ${gDay} marked incomplete.`, '↩️');
+      }
+    });
+
+    // Timer controls
+    document.getElementById('timerPlayPause').addEventListener('click', () => {
+      if (timerRunning) pauseTimer();
+      else startTimer();
+    });
+
+    document.getElementById('timerReset').addEventListener('click', resetTimer);
+
+    document.getElementById('timerMinus15').addEventListener('click', () => {
+      timerRemaining = Math.max(0, timerRemaining - 15);
+      renderTimer();
+    });
+
+    document.getElementById('timerPlus15').addEventListener('click', () => {
+      timerRemaining += 15;
+      if (timerRemaining > timerTotal) timerTotal = timerRemaining;
+      renderTimer();
+    });
+
+    document.querySelectorAll('.timer-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = Number(btn.dataset.preset);
+        startTimer(sec);
+      });
+    });
+
+    document.getElementById('autoTimerToggle').addEventListener('click', () => {
+      state.settings.autoTimer = !state.settings.autoTimer;
+      saveState();
+      renderTimer();
+    });
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      state.settings.soundEnabled = !state.settings.soundEnabled;
+      saveState();
+      renderTimer();
+    });
+
+    // Settings Modal
+    const settingsModal = document.getElementById('settingsModal');
+    const resetConfirmBox = document.getElementById('resetConfirmBox');
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      resetConfirmBox.classList.add('hidden');
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    });
+
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `upper-body-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded!', '💾');
+    });
+
+    document.getElementById('copyJsonBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = JSON.stringify(state);
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Backup JSON copied to clipboard!', '📋');
+      } catch (e) {
+        showToast('Could not copy to clipboard.', '⚠️');
+      }
+      document.body.removeChild(ta);
+    });
+
+    document.getElementById('importFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (typeof parsed !== 'object' || !parsed.logs) throw new Error('Invalid format');
+          state = {
+            ...defaultState(),
+            ...parsed,
+            settings: { ...defaultState().settings, ...(parsed.settings || {}) },
+          };
+          saveState();
+          renderAll();
+          settingsModal.classList.add('hidden');
+          settingsModal.classList.remove('flex');
+          showToast('Backup imported successfully!', '✅');
+        } catch (err) {
+          showToast('Invalid backup JSON file.', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      resetConfirmBox.classList.toggle('hidden');
+    });
+
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetConfirmBox.classList.add('hidden');
+    });
+
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = defaultState();
+      saveState();
+      renderAll();
+      resetConfirmBox.classList.add('hidden');
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+      showToast('All progress has been reset.', '🗑️');
+    });
+
+    // Initial Render
+    renderAll();
+  </script>
+</body>
+</html>
